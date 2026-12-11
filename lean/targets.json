@@ -24,6 +24,30 @@
           "value": "补齐其余三个正输入维数，即可使同一个总体风险模型中的浅层 ReLU 下界对所有正输入维数成立。"
         }
       },
+      "review": {
+        "boundary_cases": "In input dimension one, nonzero pairwise independent teacher weights force teacher width one, and the lower bound simplifies to the student width minus the teacher width. Zero plane dimension gives a Gaussian singleton and full dimension gives the entire space. The extended natural infimum has positive infinity as its empty value.",
+        "correspondence": {
+          "conclusion": "The intrinsic dimension of the exact-agreement fiber is at least the teacher width times the difference of the input dimension and two, plus the student width. The target asserts this universally for the three specified dimensions.",
+          "correspondence": "The coordinate sum in Lean implements the source inner product and affine bias. Gaussian product sampling gives the direction law in footnote 2, and translating the span by the offset gives the same plane as projecting the offset onto its orthogonal complement. The extended natural infimum preserves the probability-one definition.",
+          "definitions": "Definitions 1 and 2, equation (3) and footnote 2 give the Gaussian translate, Haar direction and probability-one hit threshold. Equations (5) and (6) and Appendix A.2 give the shallow networks and the exact-agreement fiber.",
+          "hypotheses": "Quantify over input dimensions one through three, all positive teacher widths and all student widths at least as large. Teacher output coefficients and input weights are nonzero, any pair of distinct teacher weights is linearly independent, and all biases and student parameters are free.",
+          "reviewer": "site-review-4JYYX4iOgwd6Oop7iZMZ6lQqWPTqueEZYL33YnBfB1I",
+          "scope": "The three dimensions are the remaining cases for complete removal of Theorem 9’s lower-bound restriction. The source raises the relaxation and leaves the replacement threshold unspecified. This registration makes the residual question precise.",
+          "source_statement": "Section 3, Theorem 9 and footnote 3 of the fixed arXiv version raise relaxing the input-dimension restriction for the stated shallow ReLU lower bound. The dimension count at equation (9) on page 15 also reaches input dimension four."
+        },
+        "dependencies": "The statement uses the source Gaussian model and the exact-agreement characterization in Appendix A.2. The frozen Lean declaration uses Mathlib finite indexed real spaces, product Gaussian measure, linear span and the complete lattice of extended natural numbers.",
+        "domains": "Widths and input dimension are positive natural numbers. Coefficients, biases, weights and inputs are real. A student parameter has two scalar coordinates and one input-weight vector per neuron. Plane dimensions range over all natural numbers through the full ambient dimension.",
+        "evidence": {
+          "audit_sha256": "d9ef0667333805583667639ee318b3152f70c4bb056e2acda46a226395a7d484",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8214cb034a41db5990b2682241ae7c991084ac1dc04cd7db75bac7efe7f27e2a"
+        },
+        "nonvacuity": "A width-one teacher with a nonzero weight and coefficient exists in each listed dimension. For every admissible teacher, copying the teacher neurons and setting the additional output coefficients to zero produces an exact student representation, so the full dimension qualifies.",
+        "preparer": "site-publication-d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
+        "reviewer": "site-review-4JYYX4iOgwd6Oop7iZMZ6lQqWPTqueEZYL33YnBfB1I",
+        "source_sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c",
+        "target_digest": "bad13b492ac65c04f5bc48143e4867ecad4efd40ca98f4a98a30ff04ff81ecd3"
+      },
       "source": {
         "authors": [
           "Ernesto Araya",
@@ -38,7 +62,7 @@
         "revision": "d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
         "sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bad13b492ac65c04f5bc48143e4867ecad4efd40ca98f4a98a30ff04ff81ecd3"
     }
   }
