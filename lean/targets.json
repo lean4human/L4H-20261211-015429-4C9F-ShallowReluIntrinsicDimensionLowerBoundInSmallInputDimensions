@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015429-4C9F-ShallowReluIntrinsicDimensionLowerBoundInSmallInputDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D\\in\\{1,2,3\\}$ and let $R,M$ be positive integers with $M\\ge R$. For $x\\in\\mathbb R^D$, let\n$$h_\\star(x)=\\sum_{r=1}^R a_{\\star,r}\\,\\sigma(\\langle w_{\\star,r},x\\rangle+b_{\\star,r}),\\qquad\nh_\\theta(x)=\\sum_{m=1}^M a_m\\,\\sigma(\\langle w_m,x\\rangle+b_m),\\qquad\n\\sigma(t)=\\max\\{0,t\\}.$$\nThe teacher has nonzero output coefficients $a_{\\star,r}$ and nonzero, pairwise linearly independent input weights $w_{\\star,r}$, with arbitrary biases $b_{\\star,r}$. All student parameters are free. Let $p=(D+2)M$, identify $\\theta=(a_m,b_m,w_m)_{m=1}^M$ with a point of $\\mathbb R^p$, and let $\\Theta=\\{\\theta:h_\\theta(x)=h_\\star(x)\\text{ for all }x\\in\\mathbb R^D\\}$.\n\nDoes the lower bound\n$$d_{\\mathrm{int}}(\\Theta)\\ \\ge\\ R(D-2)+M$$\nhold for every such choice of dimensions, widths and teacher?\n\nThe footnote to Theorem 9 raises the possibility of relaxing the dimension restriction. The estimate in its proof also gives the bound in dimension four, leaving the three input dimensions in this question.",
+          "title": "The Shallow ReLU Intrinsic-Dimension Lower Bound in Small Input Dimensions",
+          "value": "Extending the lower bound to the three remaining positive input dimensions makes it valid for every positive input dimension in the same population model."
+        },
+        "zh": {
+          "statement": "取 $D\\in\\{1,2,3\\}$，设 $R,M$ 为满足 $M\\ge R$ 的正整数。对 $x\\in\\mathbb R^D$，令\n$$h_\\star(x)=\\sum_{r=1}^R a_{\\star,r}\\,\\sigma(\\langle w_{\\star,r},x\\rangle+b_{\\star,r}),\\qquad\nh_\\theta(x)=\\sum_{m=1}^M a_m\\,\\sigma(\\langle w_m,x\\rangle+b_m),\\qquad\n\\sigma(t)=\\max\\{0,t\\}.$$\n教师网络的输出系数 $a_{\\star,r}$ 均非零，输入权重 $w_{\\star,r}$ 均非零且两两线性无关，偏置 $b_{\\star,r}$ 任意。学生网络的所有参数均可自由取值。令 $p=(D+2)M$，将 $\\theta=(a_m,b_m,w_m)_{m=1}^M$ 视为 $\\mathbb R^p$ 中的一点，并令 $\\Theta=\\{\\theta:h_\\theta(x)=h_\\star(x)\\text{ 对所有 }x\\in\\mathbb R^D\\text{ 成立}\\}$。\n\n对所有满足上述条件的维数、宽度和教师网络，是否都有\n$$d_{\\mathrm{int}}(\\Theta)\\ \\ge\\ R(D-2)+M\\,?$$\n\n定理 9 的脚注提出放宽维数限制的可能性。原证明的估计也给出了四维下界，本题处理其余三个输入维数。",
+          "title": "浅层 ReLU 网络在低维输入下的内在维数下界",
+          "value": "补齐其余三个正输入维数，即可使同一个总体风险模型中的浅层 ReLU 下界对所有正输入维数成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ernesto Araya",
+          "Gitta Kutyniok",
+          "Weilin Li",
+          "Johannes Maly",
+          "Manjot Singh"
+        ],
+        "locator": "Section 3, footnote 3 to Theorem 9 on page 10, and the dimension estimate following equation (9) on page 15.",
+        "path": "README.md",
+        "prior_credit": "The authors proposed investigating whether the dimension restriction in their shallow ReLU lower bound can be relaxed. This question specifies the input dimensions left by their dimension estimate. The definitions and the population solution set are those of the cited paper.",
+        "revision": "d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
+        "sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c"
+      },
+      "state": "preparing",
+      "target_digest": "bad13b492ac65c04f5bc48143e4867ecad4efd40ca98f4a98a30ff04ff81ecd3"
+    }
+  }
 }
