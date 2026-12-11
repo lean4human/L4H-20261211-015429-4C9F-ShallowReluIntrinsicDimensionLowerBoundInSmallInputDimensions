@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least possible widths are both one. Width equality is included, as are both ends of the input-dimension range.",
+      "clause": "input-dimensions-and-widths",
+      "conclusion": "For every dimension and pair of widths satisfying these inequalities, the target makes the lower-bound assertion for every admissible teacher.",
+      "definitions": "The three natural variables represent the input dimension, teacher width and student width in that order.",
+      "dependencies": "The model and width convention come from Section 3 and the range comes from the residual cases of the Theorem 9 footnote.",
+      "hypotheses": "The two dimension inequalities constrain the input to one, two or three. The two width inequalities imply that both widths are positive.",
+      "nonvacuity": "For each of the three input dimensions, assigning both widths to one satisfies all four inequalities.",
+      "quantifiers": "The target quantifies over each of the three positive input dimensions and over all qualifying widths.",
+      "scope_and_credit": "The source authors asked about relaxing the dimension restriction. This range spells out the positive dimensions remaining after the estimate reaches four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one teacher neuron the pair condition has no distinct indices. The separate nonzero-weight condition retains the normalization used on page 38.",
+      "clause": "teacher-parameters",
+      "conclusion": "The intrinsic-dimension inequality must hold for each teacher satisfying these conditions, including every choice of hidden biases.",
+      "definitions": "Two nonzero real vectors are linearly independent exactly when the first is unequal to every real scalar multiple of the second.",
+      "dependencies": "Section 3 defines the teacher parameters. The beginning of the proof of Lemma 12 normalizes each teacher input weight to unit length.",
+      "hypotheses": "Every teacher coefficient and weight is nonzero and the nonproportionality condition applies to different teacher indices. Biases are unconstrained.",
+      "nonvacuity": "Taking a single teacher neuron with coefficient one, first coordinate one, and bias zero satisfies all teacher hypotheses in every included dimension.",
+      "quantifiers": "Every indexed real teacher coefficient and bias and every indexed real teacher weight vector is universally quantified.",
+      "scope_and_credit": "Araya and coauthors specify pairwise independence for the teacher weights. The explicit nonzero condition preserves their use of normalization at width one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients and zero input weights represent inactive and constant neurons and are allowed in the student fiber.",
+      "clause": "student-space-and-activation",
+      "conclusion": "The finite coordinate cardinality is the student width times the input dimension plus two per neuron, as required by the source ambient space.",
+      "definitions": "The two scalar coordinates store the output coefficient and bias. The indexed real vector stores the input weight. The activation takes the maximum with zero.",
+      "dependencies": "The architecture is the student class in equation (5) on page 10. The finite-sum coordinates realize the usual real dot product used there.",
+      "hypotheses": "All student coordinates are arbitrary real values, including zero, with no distinctness, norm or sign assumptions.",
+      "nonvacuity": "The whole Euclidean space includes the embedded teacher parameter point with inactive padding when the student is wider.",
+      "quantifiers": "Student parameter points range over the whole Euclidean space indexed by every student neuron and its coordinates.",
+      "scope_and_credit": "The intended model has scalar output and hidden biases as in Section 3. Each source student coordinate occurs exactly once per neuron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an affine preactivation of zero, both the displayed maximum and the Lean maximum produce zero. Padding terms vanish when their coefficient is zero.",
+      "clause": "network-formulas",
+      "conclusion": "The frozen target compares the two network sums at the same real input, with the correct neuron widths and a common activation.",
+      "definitions": "Each term multiplies the scalar output coefficient by ReLU of the weighted coordinate sum plus the scalar hidden bias.",
+      "dependencies": "The two displays on source page 10, including equation (5), give the bias, scalar coefficient and input inner product exactly as represented.",
+      "hypotheses": "The teacher quantities obey the preceding coefficient and weight conditions. The student quantities are read from the free coordinates.",
+      "nonvacuity": "The teacher network is represented by copying its terms into distinct student slots since the student width is at least as large.",
+      "quantifiers": "There is one term for every student or teacher neuron, and each affine input uses every coordinate of the real input vector.",
+      "scope_and_credit": "The architecture used here is the shallow scalar-output ReLU setup of the five source authors. There is no separately trained output bias.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The continuity argument promotes almost-sure agreement to agreement at every input, including the boundaries of ReLU regions.",
+      "clause": "population-fiber",
+      "conclusion": "Exact teacher agreement attains the expected-loss minimum. A discrepancy between the continuous networks persists on an open set of positive Gaussian mass.",
+      "definitions": "The reference parameter set is the collection of population minimizers, identified in the source with exact teacher–student agreement.",
+      "dependencies": "Equation (6) and the opening of the proof of Lemma 12 on page 38 give this characterization for the expected-loss model formulated by the paper.",
+      "hypotheses": "For the population interpretation, the Gaussian law has full support, labels come from the teacher and the loss achieves its minimum precisely on equality.",
+      "nonvacuity": "Copying the teacher and using zero-coefficient student padding achieves equality, providing a population minimizer.",
+      "quantifiers": "The pointwise equality predicate ranges over all input vectors for each student parameter point in the ambient Euclidean space.",
+      "scope_and_credit": "The proof obligation concerns the equivalent exact-agreement fiber of Appendix A.2. The loss and sampling assumptions motivate that characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no columns the span is the zero subspace and the plane is a singleton. At full dimension the disjunction directly makes the ambient space the plane.",
+      "clause": "gaussian-affine-plane",
+      "conclusion": "Subtracting the parallel component of the offset leaves the same affine plane, so the hit event agrees with the orthogonally projected-offset formulation.",
+      "definitions": "The sampled plane is the translate of the column span by the offset. Membership is expressed by subtracting the offset before testing the span.",
+      "dependencies": "Definition 1 and footnote 2 on page 5 give the two direction constructions and the independent Gaussian translation.",
+      "hypotheses": "Independent standard Gaussian columns have full rank almost surely at eligible dimensions and their span has the Haar direction law.",
+      "nonvacuity": "The product space supports a standard Gaussian offset even with an empty column index, and the full-dimensional plane contains every fiber witness.",
+      "quantifiers": "At each eligible dimension, the product distribution samples a column for every index and a further independent offset in the ambient space.",
+      "scope_and_credit": "The conditional projection law and Gaussian column construction are credited to the paper’s Definition 1 and its accompanying footnote.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eligible natural dimensions include zero and the full dimension. An empty qualifying set has extended-natural infimum equal to positive infinity.",
+      "clause": "intrinsic-dimension",
+      "conclusion": "The infimum of precisely these qualifying dimension values is the intrinsic dimension in equation (3).",
+      "definitions": "The event is existential membership in the exact-agreement fiber and the sampled affine plane. The infimum is taken in the extended natural numbers.",
+      "dependencies": "Definition 2 on page 5 supplies the hit criterion. Definition 1 supplies the law and the full ambient dimension convention.",
+      "hypotheses": "The product measure is the sampling probability law for the plane at that dimension. The criterion uses probability equal to one.",
+      "nonvacuity": "For every admissible teacher, the fiber contains the padded teacher, so the full dimension belongs to the qualifying set.",
+      "quantifiers": "For each natural dimension through the full ambient dimension, admit its extended-natural value exactly when its hit event has probability one.",
+      "scope_and_credit": "The target uses the original authors’ global almost-sure intersection threshold for their population solution set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For input dimension one the right-hand source expression becomes student width minus teacher width. For dimensions two and three it becomes student width and student width plus teacher width.",
+      "clause": "lower-bound-and-residual-scope",
+      "conclusion": "Natural subtraction after the addition preserves the signed source value. Lean places that value on the lower side of the same inequality and compares it with the infimum.",
+      "definitions": "The signed source expression is the teacher width times input dimension minus twice the teacher width plus the student width.",
+      "dependencies": "Theorem 9 on page 10 states the lower-bound expression. The page 15 dimension count reaches four when the zero-output coefficient vanishes and the teacher-aligned count is at least the teacher width.",
+      "hypotheses": "Input dimension is at least one and student width is at least teacher width. The sum of the teacher width times input dimension and student width is therefore at least twice the teacher width.",
+      "nonvacuity": "The arithmetic statement is meaningful in all allowed dimensions. With equal widths in dimension one the bound is zero, and wider students can give a positive bound.",
+      "quantifiers": "The bound is asserted for every admissible teacher and both widths in each of the three indicated input dimensions.",
+      "scope_and_credit": "Footnote 3 gives the original relaxation direction without specifying a new threshold. This affirmative statement is its precise remaining three-dimensional family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8214cb034a41db5990b2682241ae7c991084ac1dc04cd7db75bac7efe7f27e2a",
+  "repository": "lean4human/L4H-20261211-015429-4C9F-ShallowReluIntrinsicDimensionLowerBoundInSmallInputDimensions",
+  "reviewer_operation": "site-review-4JYYX4iOgwd6Oop7iZMZ6lQqWPTqueEZYL33YnBfB1I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement records the residual low-dimensional extension of the lower bound in Theorem 9 and footnote 3. Pages 5, 10, 15 and 38 account for the plane law, hit threshold, the two networks, all teacher and width conditions, the population-fiber identification, the boundary dimensions and the exact inequality direction. The source proof’s covering estimate also reaches dimension four. Together with the stated theorem, this makes the three remaining positive dimensions a complete formulation of removing the input-dimension restriction.",
+  "source_digest": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c",
+  "target_id": "proposition"
+}

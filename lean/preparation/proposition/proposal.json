@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D\\in\\{1,2,3\\}$ and let $R,M$ be positive integers with $M\\ge R$.",
+      "id": "input-dimensions-and-widths",
+      "lean_fragment": "∀ (D R M : ℕ), 1 ≤ D → D ≤ 3 → 1 ≤ R → R ≤ M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The teacher has nonzero output coefficients $a_{\\star,r}$ and nonzero, pairwise linearly independent input weights $w_{\\star,r}$, with arbitrary biases $b_{\\star,r}$.",
+      "id": "teacher-parameters",
+      "lean_fragment": "∀ (teacherA teacherB : Fin R → ℝ) (teacherW : Fin R → Fin D → ℝ),\n      (∀ r, teacherA r ≠ 0) →\n      (∀ r, teacherW r ≠ 0) →\n      (∀ r s : Fin R, r ≠ s → ∀ t : ℝ, teacherW r ≠ t • teacherW s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All student parameters are free. Let $p=(D+2)M$, identify $\\theta=(a_m,b_m,w_m)_{m=1}^M$ with a point of $\\mathbb R^p$",
+      "id": "student-space-and-activation",
+      "lean_fragment": "let I := Fin M × (Fin 2 ⊕ Fin D)\n      let E := EuclideanSpace ℝ I\n      let p := Fintype.card I\n      let relu : ℝ → ℝ := fun t => max 0 t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$h_\\star(x)=\\sum_{r=1}^R a_{\\star,r}\\,\\sigma(\\langle w_{\\star,r},x\\rangle+b_{\\star,r}),\\qquad\nh_\\theta(x)=\\sum_{m=1}^M a_m\\,\\sigma(\\langle w_m,x\\rangle+b_m),\\qquad\n\\sigma(t)=\\max\\{0,t\\}.$$",
+      "id": "network-formulas",
+      "lean_fragment": "let relu : ℝ → ℝ := fun t => max 0 t\n      let solutions : Set E :=\n        {params | ∀ x : Fin D → ℝ,\n          Finset.univ.sum (fun m : Fin M =>\n            params (m, Sum.inl 0) *\n              relu (Finset.univ.sum (fun j : Fin D => params (m, Sum.inr j) * x j) +\n                params (m, Sum.inl 1))) =\n          Finset.univ.sum (fun r : Fin R =>\n            teacherA r *\n              relu (Finset.univ.sum (fun j : Fin D => teacherW r j * x j) + teacherB r))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the expected loss in equation (6), Appendix A.2 identifies the set of population minimizers with $\\Theta$ above.",
+      "id": "population-fiber",
+      "lean_fragment": "let solutions : Set E :=\n        {params | ∀ x : Fin D → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One may generate $U$ as the span of $d$ independent standard Gaussian columns and use the same independent $g$ as the offset. Set $V_p=\\mathbb R^p$.",
+      "id": "gaussian-affine-plane",
+      "lean_fragment": "((MeasureTheory.Measure.pi (fun _ : Fin d => ProbabilityTheory.stdGaussian E)).prod\n            (ProbabilityTheory.stdGaussian E))\n            {z | ∃ u : E, u ∈ solutions ∧\n              (d = p ∨ u - z.2 ∈ Submodule.span ℝ (Set.range z.1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d_{\\mathrm{int}}(\\Theta)=\\inf\\bigl\\{d\\in\\{0,\\ldots,p\\}:\\mathbb P(V_d\\cap\\Theta\\ne\\varnothing)=1\\bigr\\}.$$\nThe empty infimum is $+\\infty$.",
+      "id": "intrinsic-dimension",
+      "lean_fragment": "let qualifying : Set ENat :=\n        {n | ∃ d : ℕ, d ≤ p ∧ n = (d : ENat) ∧\n          ((MeasureTheory.Measure.pi (fun _ : Fin d => ProbabilityTheory.stdGaussian E)).prod\n            (ProbabilityTheory.stdGaussian E))\n            {z | ∃ u : E, u ∈ solutions ∧\n              (d = p ∨ u - z.2 ∈ Submodule.span ℝ (Set.range z.1))} = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d_{\\mathrm{int}}(\\Theta)\\ \\ge\\ R(D-2)+M$$",
+      "id": "lower-bound-and-residual-scope",
+      "lean_fragment": "((R * D + M - 2 * R : ℕ) : ENat) ≤ sInf qualifying",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the population minimizers as the parameter set where student and teacher agree at every input. It measures intrinsic dimension by the least affine-plane dimension giving intersection with probability one, using independent Gaussian direction columns and an independent Gaussian offset.",
+      "credit": "Ernesto Araya, Gitta Kutyniok, Weilin Li, Johannes Maly, and Manjot Singh proposed relaxing the lower-bound dimension restriction in footnote three to Theorem 9. Their definitions, covering estimate and exact-agreement characterization determine the scope of the remaining question.",
+      "motivation": "Theorem 9 gives a lower bound for shallow ReLU training in input dimension at least five. Its dimension estimate reaches four. Resolving the remaining three dimensions would settle whether the dimension restriction can be removed throughout the same teacher and student model.",
+      "statement": "Let $D\\in\\{1,2,3\\}$ and let $R,M$ be positive integers with $M\\ge R$. For $x\\in\\mathbb R^D$, let\n$$h_\\star(x)=\\sum_{r=1}^R a_{\\star,r}\\,\\sigma(\\langle w_{\\star,r},x\\rangle+b_{\\star,r}),\\qquad\nh_\\theta(x)=\\sum_{m=1}^M a_m\\,\\sigma(\\langle w_m,x\\rangle+b_m),\\qquad\n\\sigma(t)=\\max\\{0,t\\}.$$\nThe teacher has nonzero output coefficients $a_{\\star,r}$ and nonzero, pairwise linearly independent input weights $w_{\\star,r}$, with arbitrary biases $b_{\\star,r}$. All student parameters are free. Let $p=(D+2)M$, identify $\\theta=(a_m,b_m,w_m)_{m=1}^M$ with a point of $\\mathbb R^p$, and let $\\Theta=\\{\\theta:h_\\theta(x)=h_\\star(x)\\text{ for all }x\\in\\mathbb R^D\\}$.\n\nDoes the lower bound\n$$d_{\\mathrm{int}}(\\Theta)\\ \\ge\\ R(D-2)+M$$\nhold for every such choice of dimensions, widths and teacher?\n\nThe footnote to Theorem 9 raises the possibility of relaxing the dimension restriction. The estimate in its proof also gives the bound in dimension four, leaving the three input dimensions in this question.",
+      "title": "The Shallow ReLU Intrinsic-Dimension Lower Bound in Small Input Dimensions"
+    },
+    "zh": {
+      "contribution": "目标以学生和教师在所有输入上处处相等来表示总体极小点集。用独立标准高斯列与独立标准高斯平移生成仿射平面，再以几乎必然与解集相交的最小维数刻画内在维数。",
+      "credit": "Ernesto Araya、Gitta Kutyniok、Weilin Li、Johannes Maly 和 Manjot Singh 在定理九的第三条脚注提出放宽下界的输入维数限制。余下问题沿用他们的随机平面定义、覆集维数估计和精确相等解集。",
+      "motivation": "定理九给出了输入维数至少为五时的浅层 ReLU 总体训练下界。其维数估计也涵盖四维。解决余下三个输入维数，即可判定同一师生模型能否完全去掉输入维数限制。",
+      "statement": "取 $D\\in\\{1,2,3\\}$，设 $R,M$ 为满足 $M\\ge R$ 的正整数。对 $x\\in\\mathbb R^D$，令\n$$h_\\star(x)=\\sum_{r=1}^R a_{\\star,r}\\,\\sigma(\\langle w_{\\star,r},x\\rangle+b_{\\star,r}),\\qquad\nh_\\theta(x)=\\sum_{m=1}^M a_m\\,\\sigma(\\langle w_m,x\\rangle+b_m),\\qquad\n\\sigma(t)=\\max\\{0,t\\}.$$\n教师网络的输出系数 $a_{\\star,r}$ 均非零，输入权重 $w_{\\star,r}$ 均非零且两两线性无关，偏置 $b_{\\star,r}$ 任意。学生网络的所有参数均可自由取值。令 $p=(D+2)M$，将 $\\theta=(a_m,b_m,w_m)_{m=1}^M$ 视为 $\\mathbb R^p$ 中的一点，并令 $\\Theta=\\{\\theta:h_\\theta(x)=h_\\star(x)\\text{ 对所有 }x\\in\\mathbb R^D\\text{ 成立}\\}$。\n\n对所有满足上述条件的维数、宽度和教师网络，是否都有\n$$d_{\\mathrm{int}}(\\Theta)\\ \\ge\\ R(D-2)+M\\,?$$\n\n定理 9 的脚注提出放宽维数限制的可能性。原证明的估计也给出了四维下界，本题处理其余三个输入维数。",
+      "title": "浅层 ReLU 网络在低维输入下的内在维数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015429-4C9F-ShallowReluIntrinsicDimensionLowerBoundInSmallInputDimensions",
+  "review_scope": {
+    "boundary_cases": "In input dimension one, nonzero pairwise independent teacher weights force teacher width one, and the lower bound simplifies to the student width minus the teacher width. Zero plane dimension gives a Gaussian singleton and full dimension gives the entire space. The extended natural infimum has positive infinity as its empty value.",
+    "correspondence": {
+      "conclusion": "The intrinsic dimension of the exact-agreement fiber is at least the teacher width times the difference of the input dimension and two, plus the student width. The target asserts this universally for the three specified dimensions.",
+      "correspondence": "The coordinate sum in Lean implements the source inner product and affine bias. Gaussian product sampling gives the direction law in footnote 2, and translating the span by the offset gives the same plane as projecting the offset onto its orthogonal complement. The extended natural infimum preserves the probability-one definition.",
+      "definitions": "Definitions 1 and 2, equation (3) and footnote 2 give the Gaussian translate, Haar direction and probability-one hit threshold. Equations (5) and (6) and Appendix A.2 give the shallow networks and the exact-agreement fiber.",
+      "hypotheses": "Quantify over input dimensions one through three, all positive teacher widths and all student widths at least as large. Teacher output coefficients and input weights are nonzero, any pair of distinct teacher weights is linearly independent, and all biases and student parameters are free.",
+      "reviewer": "site-review-4JYYX4iOgwd6Oop7iZMZ6lQqWPTqueEZYL33YnBfB1I",
+      "scope": "The three dimensions are the remaining cases for complete removal of Theorem 9’s lower-bound restriction. The source raises the relaxation and leaves the replacement threshold unspecified. This registration makes the residual question precise.",
+      "source_statement": "Section 3, Theorem 9 and footnote 3 of the fixed arXiv version raise relaxing the input-dimension restriction for the stated shallow ReLU lower bound. The dimension count at equation (9) on page 15 also reaches input dimension four."
+    },
+    "dependencies": "The statement uses the source Gaussian model and the exact-agreement characterization in Appendix A.2. The frozen Lean declaration uses Mathlib finite indexed real spaces, product Gaussian measure, linear span and the complete lattice of extended natural numbers.",
+    "domains": "Widths and input dimension are positive natural numbers. Coefficients, biases, weights and inputs are real. A student parameter has two scalar coordinates and one input-weight vector per neuron. Plane dimensions range over all natural numbers through the full ambient dimension.",
+    "nonvacuity": "A width-one teacher with a nonzero weight and coefficient exists in each listed dimension. For every admissible teacher, copying the teacher neurons and setting the additional output coefficients to zero produces an exact student representation, so the full dimension qualifies.",
+    "preparer": "site-publication-d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
+    "reviewer": "site-review-4JYYX4iOgwd6Oop7iZMZ6lQqWPTqueEZYL33YnBfB1I",
+    "source_sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c",
+    "target_digest": "bad13b492ac65c04f5bc48143e4867ecad4efd40ca98f4a98a30ff04ff81ecd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ernesto Araya",
+      "Gitta Kutyniok",
+      "Weilin Li",
+      "Johannes Maly",
+      "Manjot Singh"
+    ],
+    "locator": "Section 3, footnote 3 to Theorem 9 on page 10, and the dimension estimate following equation (9) on page 15.",
+    "path": "README.md",
+    "prior_credit": "The authors proposed investigating whether the dimension restriction in their shallow ReLU lower bound can be relaxed. This question specifies the input dimensions left by their dimension estimate. The definitions and the population solution set are those of the cited paper.",
+    "revision": "d1f4a7ff6b077c2a64ff0f9021e448912a749f4f",
+    "sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c"
+  },
+  "source_digest": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c",
+  "sources": {
+    "README.md": {
+      "sha256": "7d766133706c111a70f6ffb4a71828921020a872872a950d21d5e2cedde1806c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (D R M : ℕ), 1 ≤ D → D ≤ 3 → 1 ≤ R → R ≤ M →\n    ∀ (teacherA teacherB : Fin R → ℝ) (teacherW : Fin R → Fin D → ℝ),\n      (∀ r, teacherA r ≠ 0) →\n      (∀ r, teacherW r ≠ 0) →\n      (∀ r s : Fin R, r ≠ s → ∀ t : ℝ, teacherW r ≠ t • teacherW s) →\n      let I := Fin M × (Fin 2 ⊕ Fin D)\n      let E := EuclideanSpace ℝ I\n      let p := Fintype.card I\n      let relu : ℝ → ℝ := fun t => max 0 t\n      let solutions : Set E :=\n        {params | ∀ x : Fin D → ℝ,\n          Finset.univ.sum (fun m : Fin M =>\n            params (m, Sum.inl 0) *\n              relu (Finset.univ.sum (fun j : Fin D => params (m, Sum.inr j) * x j) +\n                params (m, Sum.inl 1))) =\n          Finset.univ.sum (fun r : Fin R =>\n            teacherA r *\n              relu (Finset.univ.sum (fun j : Fin D => teacherW r j * x j) + teacherB r))}\n      let qualifying : Set ENat :=\n        {n | ∃ d : ℕ, d ≤ p ∧ n = (d : ENat) ∧\n          ((MeasureTheory.Measure.pi (fun _ : Fin d => ProbabilityTheory.stdGaussian E)).prod\n            (ProbabilityTheory.stdGaussian E))\n            {z | ∃ u : E, u ∈ solutions ∧\n              (d = p ∨ u - z.2 ∈ Submodule.span ℝ (Set.range z.1))} = 1}\n      ((R * D + M - 2 * R : ℕ) : ENat) ≤ sInf qualifying\n",
+    "state": "preparing",
+    "target_digest": "bad13b492ac65c04f5bc48143e4867ecad4efd40ca98f4a98a30ff04ff81ecd3"
+  },
+  "target_id": "proposition"
+}
